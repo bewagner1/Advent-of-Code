@@ -31,9 +31,22 @@ def main():
             ln = f.readline()
 
     area = lambda present: sum(sum(c == "#" for c in p) for p in present)
-    valid = lambda region: prod(region[0]) >= sum(region[1][i] * area(presents[i]) for i in range(len(region[1])))
+    impossible = lambda region: prod(region[0]) < sum(region[1][i] * area(presents[i]) for i in range(len(region[1])))
+    trivial = lambda region: prod(region[0]) // sum(len(p) * len(p[0]) for p in presents)
 
-    print(f"{sum(valid(r) for r in regions)} regions can fit the presents listed")    
+    imp, triv, amb = 0, 0, 0
+    for r in regions:
+        if impossible(r):
+            imp += 1
+        elif trivial(r):
+            triv += 1
+        else:
+            amb += 1
+
+    if amb > 0:
+        print(f"There are {amb} ambigous regions")
+    else:
+        print(f"There are {triv} valid regions")
 
 
 if __name__ == "__main__":
