@@ -40,7 +40,24 @@ int main(int argc, char *argv[]) {
 
   std::unordered_map<std::string, unsigned long> memo;
   unsigned long part_one = follow("you", paths, "out", memo);
-  std::cout << part_one << std::endl;
+
+  memo.clear();
+  unsigned long svr_dac = follow("svr", paths, "dac", memo);
+  memo.clear();
+  unsigned long dac_fft = follow("dac", paths, "fft", memo);
+  memo.clear();
+  unsigned long fft_out = follow("fft", paths, "out", memo);
+  memo.clear();
+  unsigned long svr_fft = follow("svr", paths, "fft", memo);
+  memo.clear();
+  unsigned long fft_dac = follow("fft", paths, "dac", memo);
+  memo.clear();
+  unsigned long dac_out = follow("dac", paths, "out", memo);
+  unsigned long part_two =
+      svr_dac * dac_fft * fft_out + svr_fft * fft_dac * dac_out;
+
+  std::cout << "There are " << part_one << " possible paths" << std::endl;
+  std::cout << "There are " << part_two << " possible paths" << std::endl;
 
   return 0;
 }
@@ -59,7 +76,7 @@ follow(const std::string &device,
   } else {
     result = 0;
     for (const std::string &d : rack[device]) {
-      if (d == end) continue;
+      if (d == "out") continue;
       result += follow(d, rack, end, memo);
     }
   }
