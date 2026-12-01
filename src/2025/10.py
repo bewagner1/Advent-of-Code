@@ -26,7 +26,7 @@ def main():
             for i in range(n):
                 M[buttons[i], i] = 1
             v = np.asarray(lights)
-            c = np.concatenate([np.ones(n), np.ones(m)])
+            c = np.concatenate([np.ones(n), np.zeros(m)])
             A = np.hstack([M, -2.0 * np.eye(m)])
 
             constraints = LinearConstraint(A, lb = v, ub = v)
