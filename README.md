@@ -1,6 +1,6 @@
 # Solutions to the Advent of Code Puzzles
 
-My solutions to the [Advent of Code]() puzzles!
+My solutions to the [Advent of Code](https://adventofcode.com) puzzles!
 
 
 Total Stars: 78
