@@ -5,6 +5,7 @@ My solutions to the [Advent of Code]() puzzles!
 
 Total Stars: 78
 | Year | Stars Earned | Stars Available |
+| :---: | :---: | :---: |
 | 2026 | 2 | 2 |
 | 2025 | 24 | 24 |
 | 2024 | 5 | 50 |
