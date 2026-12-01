@@ -4,7 +4,7 @@ Solution to the 2026/12/01 Advent of Code puzzle
 
 from argparse import ArgumentParser
 from collections import Counter
-from heapq import nlargest
+from heapq import nlargest, nsmallest
 
 def main():
     parser = ArgumentParser()
@@ -17,12 +17,15 @@ def main():
 
     count = Counter(ids)
 
-    part_one = 1
+    part_one, part_two = 1, 1
     for id, freq in nlargest(3, count.items(), key=lambda item: item[-1]):
         part_one *= id
-    print(f"The product of the three most frequent IDs is {part_one}")
-    
+    for id, freq in nsmallest(3, count.items(), key=lambda item: item[-1]):
+        part_two *= id
 
+    print(f"The product of the three most frequent IDs is {part_one}")
+    print(f"The product of the three least frequent IDs is {part_two}")
+    
 
 if __name__ == "__main__":
     main()
