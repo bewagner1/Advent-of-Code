@@ -52,9 +52,19 @@ static const std::set<char> decs({'0', '1', '2', '3', '4', '5', '6', '7', '8',
  * Checks if a string is a decimal
  */
 inline bool is_decimal(const std::string &s) {
+  if (s == "") return false;
   for (size_t i = 0; i < s.size(); ++i) {
     if (decs.find(s[i]) == decs.end()) return false;
   }
+  return true;
+}
+
+/**
+ * Checks for valid bounds of a two dimensional array
+ */
+template <typename T> inline bool bounds_check(T i, T j, T ni, T nj) {
+  if (i < 0 || i >= ni) return false;
+  if (j < 0 || j >= nj) return false;
   return true;
 }
 
