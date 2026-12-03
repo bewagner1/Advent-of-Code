@@ -2,7 +2,6 @@
  * Solution to the 2026/12/03 Advent of Code puzzle
  */
 
-#include <cstddef>
 #include <fstream>
 #include <iostream>
 #include <string>
