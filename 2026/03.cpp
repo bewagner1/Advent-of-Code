@@ -5,7 +5,6 @@
 #include <cstddef>
 #include <fstream>
 #include <iostream>
-#include <iterator>
 #include <string>
 #include <vector>
 
@@ -39,7 +38,7 @@ int main(int argc, char *argv[]) {
     return -1;
   };
 
-  unsigned long part_one = 0;
+  unsigned long part_one = 0, part_two = 0;
   for (int r = 0; r < height; ++r) {
     for (int c = 0; c < width; ++c) {
       if (map[r][c] == '#') {
@@ -52,11 +51,27 @@ int main(int argc, char *argv[]) {
           }
           rc = look_across(r, rc + 1);
         }
+
+        for (int lr = r + 1; lr < height; ++lr) {
+          for (int lc = 0; lc < c; ++lc) {
+            if (map[lr][lc] == '#') {
+              int dr = lr - r;
+              int dc = c - lc;
+              if (lc + dr < width && lc + dr < height &&
+                  map[lr + dc][lc + dr] == '#' && r + dc < height &&
+                  c + dr < width && map[r + dc][c + dr] == '#') {
+                ++part_two;
+              }
+            }
+          }
+        }
       }
     }
   }
 
   std::cout << "The map contains " << part_one << " squares" << std::endl;
+  std::cout << "The map contains " << part_one + part_two << " squares"
+            << std::endl;
 
   return 0;
 }
