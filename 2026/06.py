@@ -30,12 +30,15 @@ def main():
                 else:
                     ids[t] = {head}
 
+    # coords = {"1": 47 + 30j, "2": 29 + 59j, "3": 56 + 35j}
+    coords = {"1": 11 + 20j, "2": 10 + 22j, "3": 12 + 20j}
+
     while len(ids) > 1:
-        discard = set([id for id in ids if len(ids[id]) < 4])
-        for id in ids:
-            ids[id] -= discard
+        discard = {id for id in ids if len(ids[id]) < 4}
         for d in discard:
             ids.pop(d)
+        for id in ids:
+            ids[id] -= discard
 
     (part_one,) = ids
     print(f"The ID of the light in the middle is {part_one}")
