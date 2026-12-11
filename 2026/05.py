@@ -4,6 +4,7 @@ Solution to the 2026/12/05 Advent of Code puzzle
 
 from argparse import ArgumentParser
 from itertools import product
+from os import read
 
 
 def main():
@@ -16,8 +17,17 @@ def main():
     with open(args.puzzle, "r") as f:
         buttons = [b[1:-1] for b in f.read().rstrip("\n").split(" ")]
 
-    rawnum = lambda b: (
-        "*" not in b and "/" not in b and "oct" not in b and "bksp" not in b
+    israwnum = lambda b: (
+        "->" not in b
+        and "*" not in b
+        and "/" not in b
+        and "oct" not in b
+        and "bksp" not in b
+    )
+    arrow = lambda s, b: (
+        reachable.add(int(b.split("->")[-1]))
+        if "->" in b and b.split("->")[0] == s
+        else None
     )
     for b in buttons:
         if "->" in b:
@@ -25,7 +35,7 @@ def main():
             l, r = b.split("->")
             if l == s:
                 reachable.add(int(r))
-        elif rawnum(b):
+        elif israwnum(b):
             reachable.add(int(b))
     for b1, b2 in product(buttons, repeat=2):
         s = "0"
@@ -33,14 +43,14 @@ def main():
             l, r = b1.split("->")
             if l == s:
                 s = r
-        elif rawnum(b1):
+        elif israwnum(b1):
             s = b1
         if "->" in b2:
             l, r = b2.split("->")
             for i, c in enumerate(s):
                 if c == l:
                     s = s[:i] + l + s[i + 1 :]
-        elif rawnum(b2):
+        elif israwnum(b2):
             s += b2
         elif "*" in b2:
             s = str(int(s) * int(b2[1:]))
@@ -57,14 +67,14 @@ def main():
             l, r = b1.split("->")
             if l == s:
                 s = r
-        elif rawnum(b1):
+        elif israwnum(b1):
             s = b1
         if "->" in b2:
             l, r = b2.split("->")
             for i, c in enumerate(s):
                 if c == l:
                     s = s[:i] + l + s[i + 1 :]
-        elif rawnum(b2):
+        elif israwnum(b2):
             s += b2
         elif "*" in b2:
             s = str(int(s) * int(b2[1:]))
@@ -79,7 +89,7 @@ def main():
             for i, c in enumerate(s):
                 if c == l:
                     s = s[:i] + r + s[i + 1 :]
-        elif rawnum(b3):
+        elif israwnum(b3):
             s += b3
         elif "*" in b3:
             s = str(int(s) * int(b3[1:]))
