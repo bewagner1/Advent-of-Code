@@ -29,6 +29,8 @@ def main():
                     delta if left else part_one
                 ) * (-1) ** (not plus)
 
+    # Work backwards, bifurcating on condtions for part 2
+
     print(f"The logistics software reports location ID of {part_one}")
 
 
