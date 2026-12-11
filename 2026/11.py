@@ -1,3 +1,7 @@
+"""
+Solution to the 2026/12/11 Advent of Code puzzle
+"""
+
 from argparse import ArgumentParser
 
 
